@@ -1,5 +1,13 @@
 import type { RouteParams, RouteRecordRaw } from 'vue-router'
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import Article from './pages/Article.vue'
+import EditArticle from './pages/EditArticle.vue'
+import Home from './pages/Home.vue'
+import Login from './pages/Login.vue'
+import NotFound from './pages/NotFound.vue'
+import Profile from './pages/Profile.vue'
+import Register from './pages/Register.vue'
+import Settings from './pages/Settings.vue'
 import { isAuthorized } from './store/user'
 
 export type AppRouteNames
@@ -20,68 +28,68 @@ export const routes: RouteRecordRaw[] = [
   {
     name: 'global-feed',
     path: '/',
-    component: () => import('./pages/Home.vue'),
+    component: Home,
   },
   {
     name: 'my-feed',
     path: '/my-feeds',
-    component: () => import('./pages/Home.vue'),
+    component: Home,
   },
   {
     name: 'tag',
     path: '/tag/:tag',
-    component: () => import('./pages/Home.vue'),
+    component: Home,
   },
   {
     name: 'article',
     path: '/article/:slug',
-    component: () => import('./pages/Article.vue'),
+    component: Article,
   },
   {
     name: 'edit-article',
     path: '/article/:slug/edit',
-    component: () => import('./pages/EditArticle.vue'),
+    component: EditArticle,
   },
   {
     name: 'create-article',
     path: '/article/create',
-    component: () => import('./pages/EditArticle.vue'),
+    component: EditArticle,
   },
   {
     name: 'login',
     path: '/login',
-    component: () => import('./pages/Login.vue'),
+    component: Login,
     beforeEnter: () => isAuthorized() ? { name: 'global-feed' as const } : true,
   },
   {
     name: 'register',
     path: '/register',
-    component: () => import('./pages/Register.vue'),
+    component: Register,
     beforeEnter: () => isAuthorized() ? { name: 'global-feed' as const } : true,
   },
   {
     name: 'profile',
     path: '/profile/:username',
-    component: () => import('./pages/Profile.vue'),
+    component: Profile,
   },
   {
     name: 'profile-favorites',
     path: '/profile/:username/favorites',
-    component: () => import('./pages/Profile.vue'),
+    component: Profile,
   },
   {
     name: 'settings',
     path: '/settings',
-    component: () => import('./pages/Settings.vue'),
+    component: Settings,
   },
   {
     name: 'not-found',
     path: '/:pathMatch(.*)*',
-    component: () => import('./pages/NotFound.vue'),
+    component: NotFound,
   },
 ]
 export const router = createRouter({
-  history: createWebHashHistory(),
+  history: createMemoryHistory(),
   routes,
 })
 

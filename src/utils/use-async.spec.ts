@@ -1,4 +1,4 @@
-import { isRef } from 'vue'
+import { isRef } from 'vue-lynx'
 import { describe, expect, it, vi } from 'vitest'
 import useAsync from 'src/utils/use-async'
 

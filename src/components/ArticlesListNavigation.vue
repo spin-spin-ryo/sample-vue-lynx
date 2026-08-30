@@ -1,41 +1,36 @@
 <template>
-  <div class="articles-toggle">
-    <ul class="nav nav-pills outline-active">
-      <li
-        v-for="link in links"
-        :key="link.name"
-        class="nav-item"
+  <view class="articles-toggle">
+    <view
+      v-for="link in links"
+      :key="link.name"
+      class="feed-tab"
+    >
+      <AppLink
+        :name="link.routeName"
+        active-class="feed-tab-link--active"
+        :params="link.routeParams"
       >
-        <AppLink
-          class="nav-link"
-          :name="link.routeName"
-          active-class="active"
-          :params="link.routeParams"
-        >
-          <i
-            v-if="link.icon"
-            :class="link.icon"
-          /> {{ link.title }}
-        </AppLink>
-      </li>
-    </ul>
-  </div>
+        <text class="feed-tab-label">{{ link.isTag ? '# ' : '' }}{{ link.title }}</text>
+      </AppLink>
+    </view>
+  </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed } from 'vue-lynx'
 import type { RouteParams } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import type { ArticlesType } from 'src/composable/use-articles'
 import type { AppRouteNames } from 'src/router'
 import { useUserStore } from '../store/user'
+import AppLink from './AppLink.vue'
 
 interface ArticlesListNavLink {
   name: ArticlesType
   routeName: AppRouteNames
   routeParams?: Partial<RouteParams>
   title: string
-  icon?: string
+  isTag?: boolean
 }
 
 interface Props {
@@ -72,7 +67,7 @@ const allLinks = computed<ArticlesListNavLink[]>(() => [
     routeName: 'tag',
     routeParams: { tag: props.tag },
     title: props.tag,
-    icon: 'ion-pound',
+    isTag: true,
   },
   {
     name: 'user-feed',
@@ -100,3 +95,35 @@ const show = computed<Record<ArticlesType, boolean>>(() => ({
 
 const links = computed<ArticlesListNavLink[]>(() => allLinks.value.filter(link => show.value[link.name]))
 </script>
+
+<style scoped>
+.articles-toggle {
+  display: flex;
+  flex-direction: row;
+  border-bottom-color: #d9e1d9;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  padding: 0 4px;
+}
+
+.feed-tab {
+  margin-right: 4px;
+}
+
+.feed-tab-label {
+  color: #687268;
+  font-size: 14px;
+  padding: 11px 9px;
+}
+
+.feed-tab-link--active {
+  border-bottom-color: #5cb85c;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+}
+
+.feed-tab-link--active .feed-tab-label {
+  color: #397d45;
+  font-weight: 600;
+}
+</style>

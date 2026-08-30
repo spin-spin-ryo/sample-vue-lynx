@@ -1,36 +1,18 @@
-<template>
-  <div class="article-page">
-    <Suspense>
-      <ArticleDetail />
-      <template #fallback>
-        <div class="container page">
-          Article is downloading...
-        </div>
-      </template>
-    </Suspense>
-
-    <Suspense>
-      <div class="row">
-        <div class="col-xs-12 col-md-8 offset-md-2">
-          <ArticleDetailComments />
-        </div>
-      </div>
-      <template #fallback>
-        <div class="container page">
-          Comments are downloading...
-        </div>
-      </template>
-    </Suspense>
-  </div>
-</template>
-
 <script setup lang="ts">
 import ArticleDetail from 'src/components/ArticleDetail.vue'
 import ArticleDetailComments from 'src/components/ArticleDetailComments.vue'
 </script>
 
+<template>
+  <scroll-view class="article-page" scroll-orientation="vertical">
+    <view class="article-scroll-content">
+      <ArticleDetail />
+      <ArticleDetailComments />
+    </view>
+  </scroll-view>
+</template>
+
 <style scoped>
-.row{
-  margin-right: 0;
-}
+.article-page { flex: 1; min-height: 0; background-color: #f8fafc; }
+.article-scroll-content { display: flex; flex-direction: column; padding-bottom: 48px; }
 </style>

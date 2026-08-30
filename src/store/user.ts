@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref } from 'vue-lynx'
 import { defineStore } from 'pinia'
 import { api } from 'src/services'
 import type { User } from 'src/services/api'

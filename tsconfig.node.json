@@ -1,14 +1,18 @@
 {
+  "extends": "./tsconfig.json",
   "compilerOptions": {
     "composite": true,
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true,
-    "skipLibCheck": true
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "noEmit": true,
+    "erasableSyntaxOnly": true
   },
   "include": [
-    "vite.config.ts",
+    "lynx.config.ts",
     "playwright.config.ts",
+    "vitest.config.ts",
     "eslint.config.js",
     "scripts/*.ts",
     "config/*.ts"

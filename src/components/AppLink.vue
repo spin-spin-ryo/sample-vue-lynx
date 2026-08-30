@@ -1,9 +1,19 @@
 <template>
   <RouterLink
-    :aria-label="props.name"
-    :to="props"
+    v-slot="{ navigate, isActive }"
+    :to="{ name: props.name, params: props.params }"
+    custom
   >
-    <slot />
+    <view
+      class="interactive-link"
+      :class="[
+        { 'interactive-link--active': isActive },
+        isActive ? props.activeClass : '',
+      ]"
+      @tap="navigate"
+    >
+      <slot />
+    </view>
   </RouterLink>
 </template>
 
@@ -14,9 +24,11 @@ import type { AppRouteNames } from 'src/router'
 export interface AppLinkProps {
   name: AppRouteNames
   params?: Partial<RouteParams>
+  activeClass?: string
 }
 
 const props = withDefaults(defineProps<AppLinkProps>(), {
   params: () => ({}),
+  activeClass: 'active',
 })
 </script>

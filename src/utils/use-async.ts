@@ -1,8 +1,8 @@
 import type { Ref } from 'vue'
-import { ref } from 'vue'
+import { ref } from 'vue-lynx'
 import { routerPush } from 'src/router'
 import { isFetchError } from 'src/services'
-import { userStorage } from 'src/store/user'
+import { useUserStore } from 'src/store/user'
 
 interface UseAsync<T extends (...args: unknown[]) => unknown> {
   active: Ref<boolean>
@@ -20,7 +20,7 @@ export default function useAsync<T extends (...args: unknown[]) => unknown>(fn: 
     }
     catch (error) {
       if (isFetchError(error) && error.status === 401) {
-        userStorage.remove()
+        useUserStore().updateUser(null)
         await routerPush('login')
         throw new Error('Unauthorized or token expired')
       }

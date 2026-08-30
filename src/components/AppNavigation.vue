@@ -1,50 +1,42 @@
 <template>
-  <nav class="navbar navbar-light">
-    <div class="container">
-      <AppLink
-        class="navbar-brand"
-        name="global-feed"
-      >
-        conduit
+  <view class="app-navigation">
+    <view class="app-navigation__content">
+      <AppLink class="app-navigation__brand" name="global-feed">
+        <text class="app-navigation__brand-text">conduit</text>
       </AppLink>
 
-      <ul class="nav navbar-nav pull-xs-right">
-        <li
+      <view class="app-navigation__links">
+        <view
           v-for="link in navLinks"
           :key="link.name"
-          class="nav-item"
+          class="app-navigation__item"
         >
           <AppLink
-            class="nav-link"
-            :aria-label="link.title"
+            class="app-navigation__link"
             :name="link.name"
-            active-class="active"
+            active-class="app-navigation__link--active"
             :params="link.params"
           >
-            <i
-              v-if="link.icon"
-              :class="link.icon"
-            />
-            {{ link.title }}
+            <text class="app-navigation__link-text">{{ link.title }}</text>
           </AppLink>
-        </li>
-      </ul>
-    </div>
-  </nav>
+        </view>
+      </view>
+    </view>
+  </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed } from 'vue-lynx'
 import type { RouteParams } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import type { AppRouteNames } from 'src/router'
 import { useUserStore } from 'src/store/user'
+import AppLink from './AppLink.vue'
 
 interface NavLink {
   name: AppRouteNames
   params?: Partial<RouteParams>
   title: string
-  icon?: string
   display: 'all' | 'anonym' | 'authorized'
 }
 
@@ -54,33 +46,11 @@ const username = computed(() => user.value?.username)
 const displayStatus = computed(() => username.value ? 'authorized' : 'anonym')
 
 const allNavLinks = computed<NavLink[]>(() => [
-  {
-    name: 'global-feed',
-    title: 'Home',
-    display: 'all',
-  },
-  {
-    name: 'login',
-    title: 'Sign in',
-    display: 'anonym',
-  },
-  {
-    name: 'register',
-    title: 'Sign up',
-    display: 'anonym',
-  },
-  {
-    name: 'create-article',
-    title: 'New Post',
-    display: 'authorized',
-    icon: 'ion-compose',
-  },
-  {
-    name: 'settings',
-    title: 'Settings',
-    display: 'authorized',
-    icon: 'ion-gear-a',
-  },
+  { name: 'global-feed', title: 'Home', display: 'all' },
+  { name: 'login', title: 'Sign in', display: 'anonym' },
+  { name: 'register', title: 'Sign up', display: 'anonym' },
+  { name: 'create-article', title: 'New Post', display: 'authorized' },
+  { name: 'settings', title: 'Settings', display: 'authorized' },
   {
     name: 'profile',
     params: { username: username.value },
@@ -90,6 +60,66 @@ const allNavLinks = computed<NavLink[]>(() => [
 ])
 
 const navLinks = computed(() => allNavLinks.value.filter(
-  l => l.display === displayStatus.value || l.display === 'all',
+  link => link.display === displayStatus.value || link.display === 'all',
 ))
 </script>
+
+<style scoped>
+.app-navigation {
+  display: flex;
+  background-color: #ffffff;
+  border-bottom-color: #dfe5df;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  padding: 12px 16px;
+}
+
+.app-navigation__content {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-navigation__brand {
+  padding: 8px 4px;
+}
+
+.app-navigation__brand-text {
+  color: #5cb85c;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.app-navigation__links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.app-navigation__item {
+  margin-left: 4px;
+}
+
+.app-navigation__link {
+  border-radius: 6px;
+  padding: 9px 10px;
+}
+
+.app-navigation__link-text {
+  color: #687268;
+  font-size: 14px;
+}
+
+.app-navigation__link--active {
+  background-color: #edf7ed;
+}
+
+.app-navigation__link--active .app-navigation__link-text {
+  color: #287c3b;
+  font-weight: 600;
+}
+</style>

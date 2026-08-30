@@ -1,0 +1,14 @@
+{
+  "extends": "./src/tsconfig.json",
+  "compilerOptions": {
+    "composite": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "lynx.config.ts",
+    "playwright.config.ts",
+    "playwright/**/*.ts",
+    "vitest.config.ts"
+  ]
+}

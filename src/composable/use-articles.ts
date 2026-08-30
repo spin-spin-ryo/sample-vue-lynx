@@ -1,5 +1,5 @@
 import type { ComputedRef } from 'vue'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue-lynx'
 import { useRoute } from 'vue-router'
 import type { AppRouteNames } from 'src/router'
 import { api, pageToOffset } from 'src/services'
@@ -11,6 +11,7 @@ export function useArticles() {
 
   const articles = ref<Article[]>([])
   const articlesCount = ref(0)
+  const articlesError = ref('')
   const page = ref(1)
 
   async function fetchArticles(): Promise<void> {
@@ -39,7 +40,7 @@ export function useArticles() {
     }
 
     if (responsePromise === null) {
-      console.error(`Articles type "${articlesType.value}" not supported`)
+      articlesError.value = `Articles type "${articlesType.value}" is not supported.`
       return
     }
 
@@ -58,18 +59,31 @@ export function useArticles() {
 
   const { active: articlesDownloading, run: runWrappedFetchArticles } = useAsync(fetchArticles)
 
+  async function loadArticles(): Promise<void> {
+    articlesError.value = ''
+    try {
+      await runWrappedFetchArticles()
+    }
+    catch (error) {
+      articlesError.value = error instanceof Error
+        ? error.message
+        : 'Articles could not be downloaded.'
+    }
+  }
+
   watch(metaChanged, async () => {
     if (page.value === 1)
-      await runWrappedFetchArticles()
+      await loadArticles()
     else
       changePage(1)
   })
 
-  watch(page, runWrappedFetchArticles)
+  watch(page, loadArticles)
 
   return {
-    fetchArticles: runWrappedFetchArticles,
+    fetchArticles: loadArticles,
     articlesDownloading,
+    articlesError,
     articles,
     articlesCount,
     page,
