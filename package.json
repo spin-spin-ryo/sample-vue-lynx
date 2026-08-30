@@ -22,7 +22,6 @@
     "generate:api": "curl -sL https://raw.githubusercontent.com/gothinkster/realworld/refs/heads/main/api/openapi.yml -o ./src/services/openapi.yml && sta generate -p ./src/services/openapi.yml -o ./src/services -n api.ts"
   },
   "dependencies": {
-    "marked": "^18.0.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.32",
     "vue-lynx": "0.4.0",

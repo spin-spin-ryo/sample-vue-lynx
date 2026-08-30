@@ -26,4 +26,22 @@ describe('safe Lynx markdown model', () => {
     expect(nodes.map(node => node.type)).toEqual(['paragraph', 'image', 'paragraph'])
     expect(nodes[1]).toMatchObject({ type: 'image', text: 'cat', href: 'https://example.com/cat.png' })
   })
+
+  it('supports ordered lists, horizontal rules, emphasis, and inline code', () => {
+    const nodes = parseMarkdown('1. *first*\n2. `second`\n\n---')
+
+    expect(nodes.map(node => node.type)).toEqual(['list', 'hr'])
+    expect(nodes[0]).toMatchObject({ type: 'list', ordered: true })
+    expect(nodes[0]?.children?.[0]?.children?.[0]?.children?.[0]?.type).toBe('em')
+    expect(nodes[0]?.children?.[1]?.children?.[0]?.children?.[0]).toMatchObject({ type: 'code', text: 'second' })
+  })
+
+  it('does not require modern regular-expression syntax', () => {
+    const implementation = parseMarkdown.toString()
+
+    expect(implementation).not.toContain(String.raw`\p{`)
+    expect(implementation).not.toContain('(?<=')
+    expect(implementation).not.toContain('(?<!')
+    expect(implementation).not.toContain(String.raw`\k<`)
+  })
 })
